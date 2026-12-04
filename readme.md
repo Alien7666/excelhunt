@@ -11,7 +11,7 @@ ExcelHunt 是一個基於 Spring Boot 的網頁應用程式，專門用於搜尋
 - **個人設定**：使用者自訂設定
 
 ## 技術架構
-- **後端框架**：Spring Boot 2.7.15
+- **後端框架**：Spring Boot 4.2（Spring Security 7）
 - **資料庫**：MongoDB
 - **前端技術**：Thymeleaf, HTML, CSS, JavaScript
 - **安全框架**：Spring Security
@@ -20,8 +20,8 @@ ExcelHunt 是一個基於 Spring Boot 的網頁應用程式，專門用於搜尋
 ## 快速開始
 
 ### 系統需求
-- Java 17 或更高版本
-- Maven 3.6 或更高版本
+- Java 25 或更高版本
+- Maven：用專案附的 `./mvnw`（Maven 3.10.2），不必另外安裝
 - MongoDB
 
 ### 執行方式
@@ -29,12 +29,12 @@ ExcelHunt 是一個基於 Spring Boot 的網頁應用程式，專門用於搜尋
 2. 配置資料庫連接（參見 application.properties）
 3. 執行以下命令：
    ```
-   mvn spring-boot:run
+   ./mvnw spring-boot:run
    ```
 4. 訪問 http://localhost:8080 
 
 ### Docker 部署
-專案支援 Docker 部署，請參考 `docker commands.txt` 檔案中的指令。
+專案支援 Docker 部署，請參考 `docker commands.txt` 檔案中的指令。`docker build` 會在映像裡自行編譯 jar，不必先在本機執行 `mvn package`。
 
 ## 專案結構
 - `src/main/java`: Java 原始碼
