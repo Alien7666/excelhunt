@@ -1,0 +1,43 @@
+# Dependabot 每週檢查依賴新版本並開 PR，由人審查合併（這個 repo 沒有 CI）。
+# 部署是手動建映像推 Docker Hub；Dependabot 本身不會建置或部署任何東西。
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    # 只提議已發布滿一週的版本。
+    cooldown:
+      default-days: 7
+    groups:
+      maven-minor-and-patch:
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    # 只提議已發布滿一週的版本。
+    cooldown:
+      default-days: 7
+    groups:
+      docker-minor-and-patch:
+        update-types: ["minor", "patch"]
+    # eclipse-temurin／maven 映像只跟 Java LTS 大版本，由人手動升級。
+    ignore:
+      - dependency-name: "eclipse-temurin"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "maven"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
