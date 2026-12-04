@@ -1,6 +1,6 @@
 # Stage 1: build the jar inside the image, so `docker build` no longer needs a
 # local `mvn package` first.
-FROM maven:3.10.2-eclipse-temurin-25 AS build
+FROM maven:3-eclipse-temurin-26 AS build
 WORKDIR /build
 COPY pom.xml ./
 RUN mvn -B -q dependency:go-offline
