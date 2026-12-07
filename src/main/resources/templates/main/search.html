@@ -26,9 +26,9 @@
        <button class="login-button" onclick="location.href='/control'" th:if="${isLoggedIn}">
         管理
        </button>
-       <button class="login-button" onclick="location.href='/logout'" th:if="${isLoggedIn}">
-        登出
-       </button>
+       <form th:if="${isLoggedIn}" th:action="@{/logout}" method="post">
+           <button class="login-button" type="submit">登出</button>
+       </form>
        <!-- 若 isLoggedIn 為 false，顯示這個按鈕 -->
        <button class="login-button" onclick="location.href='/login'" th:unless="${isLoggedIn}">
         登入
