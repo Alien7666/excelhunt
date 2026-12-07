@@ -1,4 +1,6 @@
 package dev.excelhunt.excel;
+import jakarta.servlet.DispatcherType;
+import org.springframework.http.HttpMethod;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -17,26 +19,14 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/","/search"
-                                ,"/css/**", "/js/**", "/images/**","/ico/**"
-                                ,"/main/**","/main/icon.ico","/main/style.css","/main/bk.css"
-                                ,"/login/**","/login/icon.ico","/login/css"
-                                ,"/error/**","/error/icon.ico","/error/css"
-                                ,"/login","/login/style.css","/login/icon.ico"
-                                ,"/change-pwd/**","/change-pwd/icon.ico","/change-pwd/css"
-                                ,"/**"
-                                ,"/update-link"
-                                ,"/test"
-                        )// 允許這些端點可以被匿名訪問
-                        .permitAll()
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/login/style.css", "/main/icon.ico", "/error/style.css").permitAll()
                         .anyRequest()
                         .authenticated())
                 .formLogin(form -> form
                         .loginPage("/login") // 指定自定義登入頁面的URL
                         .loginProcessingUrl("/login") // 登入表單提交路徑
                         .defaultSuccessUrl("/control", true) // 登入成功後的重定向URL
-//                        .successHandler(successHandler)
-//                        .failureHandler(failureHandler)
                         .permitAll());
         return http.build();
     }
