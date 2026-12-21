@@ -16,7 +16,7 @@
 	<properties>
 		<java.version>25</java.version>
 		<spring-dotenv.version>5.1.0</spring-dotenv.version>
-		<google-cloud-storage.version>2.80.0</google-cloud-storage.version>
+		<google-cloud-storage.version>2.81.0</google-cloud-storage.version>
 	</properties>
 
 	<dependencyManagement>
