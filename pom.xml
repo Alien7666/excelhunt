@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.2.0</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>dev.excelhunt</groupId>
@@ -16,7 +16,7 @@
 	<properties>
 		<java.version>25</java.version>
 		<spring-dotenv.version>5.1.0</spring-dotenv.version>
-		<google-cloud-storage.version>2.80.0</google-cloud-storage.version>
+		<google-cloud-storage.version>2.82.0</google-cloud-storage.version>
 	</properties>
 
 	<dependencyManagement>
